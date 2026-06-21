@@ -1,6 +1,6 @@
 # Module structure: primary vs. secondary services and controllers
 
-How services and controllers are laid out inside a feature module. The goal is a predictable place to find the entrypoint of a module versus its supporting pieces.
+How services and controllers are laid out inside a feature module. The goal is a predictable place to find the entrypoint of a module versus its supporting pieces. For the whole-tree feature-first layout (one module per feature), see [project-structure.md](project-structure.md).
 
 ## Rule
 

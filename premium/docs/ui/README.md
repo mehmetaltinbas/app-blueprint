@@ -45,6 +45,7 @@ Short single-rule docs may use the four `###` headings directly under the title 
 ## Architecture
 
 - [design-principles.md](architecture/design-principles.md) — SOLID and architectural principles for component-based UIs.
+- [project-structure.md](architecture/project-structure.md) — Feature-first source tree: one self-contained folder per feature under `src/features/`, plus a single `src/shared/` for app-wide building blocks.
 - [component-conventions.md](architecture/component-conventions.md) — How an individual component is authored: one return statement, no hardcoded values, and when to extract logic out of a component.
 - [file-conventions.md](architecture/file-conventions.md) — One artifact per file (and nothing else in the file), where each kind of artifact lives, and naming.
 - [shared-module-usage.md](architecture/shared-module-usage.md) — Reuse the shared building blocks instead of hand-rolling; revise the shared artifact when new behavior helps every consumer.

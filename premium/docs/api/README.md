@@ -49,6 +49,7 @@ Short single-rule docs may use the four `###` headings directly under the title 
 ## Architecture
 
 - [design-principles.md](architecture/design-principles.md) — SOLID and architectural principles every change in `src/` is measured against. Points to the patterns docs for OCP (strategy) and SoC (module-per-feature).
+- [project-structure.md](architecture/project-structure.md) — Feature-first source tree: one self-contained module per feature under `src/`, plus a single `src/shared/` for cross-cutting code.
 - [module-model-ownership.md](architecture/module-model-ownership.md) — Every data model is owned by exactly one module's service. Other services go through that owner, never touch the foreign model directly.
 - [database-provider.md](architecture/database-provider.md) — The single data-access provider (`DB_MODELS_SYMBOL`) that exposes every data model under one injection token, and how services inject only the slice they own.
 - [strategy-pattern.md](architecture/strategy-pattern.md) — Strategy + Factory + Barrel replaces enum-driven `switch` / `if-else` chains. Covers adding a new implementation, adding a new family, and when not to write pass-through wrappers.
