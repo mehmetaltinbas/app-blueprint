@@ -1,6 +1,6 @@
-# UI docs
+# Web UI docs
 
-Conventions for a **component-based UI** organized as **one module per feature**. The docs are **framework-agnostic** — the rules apply whether components are written in React, Vue, Svelte, or Angular. "Component" means a UI unit; "hook" means a reusable unit of stateful logic (a hook, composable, or store). Styling examples use **Tailwind CSS**.
+Conventions for the **web** frontend — a **component-based UI** organized as **one module per feature**. The docs are **framework-agnostic** — the rules apply whether components are written in React, Vue, Svelte, or Angular. "Component" means a UI unit; "hook" means a reusable unit of stateful logic (a hook, composable, or store). Styling examples use **Tailwind CSS**.
 
 ## Placeholders
 

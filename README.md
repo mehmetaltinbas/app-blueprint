@@ -42,8 +42,8 @@ The whole blueprint is built around *one authoritative place per concern*, so no
 | Cross-app enums, types, constants | `shared/` |
 | Service response envelope | `ResponseBase` (see [code-conventions.md](premium/docs/api/architecture/code-conventions.md#responsebase)) |
 | Data access | the `DB_MODELS_SYMBOL` provider (see [database-provider.md](premium/docs/api/architecture/database-provider.md)) |
-| Visual values (color, spacing, type, z-index) | design tokens — web ([design-tokens.md](premium/docs/web-ui/design-system/design-tokens.md)), mobile ([design-tokens.md](premium/docs/mobile-ui/design-system/design-tokens.md)) |
-| Theme | the token value sets (web [theming.md](premium/docs/web-ui/design-system/theming.md), mobile [theming.md](premium/docs/mobile-ui/design-system/theming.md)) |
-| User-facing copy | i18n keys (web [i18n.md](premium/docs/web-ui/architecture/i18n.md), mobile [i18n.md](premium/docs/mobile-ui/architecture/i18n.md)) |
+| Visual values (color, spacing, type, z-index) | design tokens — web ([web-ui](premium/docs/web-ui/design-system/design-tokens.md)), mobile (per stack — see [mobile-ui](premium/docs/mobile-ui/README.md)) |
+| Theme | the token value sets — web ([web-ui](premium/docs/web-ui/design-system/theming.md)), mobile ([mobile-ui](premium/docs/mobile-ui/README.md)) |
+| User-facing copy | i18n keys — web ([web-ui](premium/docs/web-ui/architecture/i18n.md)), mobile ([mobile-ui](premium/docs/mobile-ui/README.md)) |
 
 Each docs folder's `README.md` carries its own **Placeholders** legend (slots you replace with real names) and **Document structure** convention — read it first.

@@ -1,51 +1,16 @@
 # Mobile UI docs
 
-Conventions for the **mobile** frontend (`apps/mobile-ui`) — a **component-based mobile UI** organized as **one module per feature**. Examples use **React Native** (Expo) idioms; the principles transfer to any component-based mobile framework. "Component" means a UI unit (a React Native view); "screen" means a routed, full-page component; "hook" means a reusable unit of stateful logic.
+Conventions for the mobile frontend (`apps/mobile-ui`), organized as **one module per feature**. The same architecture is expressed for two mobile stacks — pick the one you're building on. The *principles* are shared; the *idioms* are tailored to each stack.
 
-These mirror the [web UI docs](../web-ui/README.md) — **same principles, mobile-native idioms.** Where the web uses the DOM, CSS, and Tailwind, mobile uses React Native primitives, a TypeScript theme object, and flex layout; where the web routes by URL, mobile navigates with a navigator stack.
+For the web frontend, see [web-ui](../web-ui/README.md). For the repo-wide layout and cross-app `shared/` module, see the [root README](../../../README.md) and [shared/README.md](../shared/README.md).
 
-For the repository-wide layout and the cross-app `shared/` module, see the [root README](../../../README.md) and [shared/README.md](../shared/README.md).
+## Stacks
 
-The docs are split into three buckets:
+- [typescript-react-native/](typescript-react-native/README.md) — **TypeScript + React Native** (Expo). Component views, a TypeScript theme object, flex layout, `useWindowDimensions`, a JS navigator stack.
+- [kotlin-xml/](kotlin-xml/README.md) — **Kotlin + XML** (native Android, View system). Fragments/Activities + ViewModels, XML layouts, resource-based design tokens (`colors.xml`/`dimens.xml`/`themes.xml`), ConstraintLayout, DayNight theming.
 
-- **Architecture** — how the mobile code is shaped: principles and conventions for screens, components, files, shared building blocks, and copy.
-- **Design system** — the single source for visual values: design tokens and theming.
-- **Patterns** — adaptive layout across screen sizes, orientations, and platforms.
+## What every stack covers
 
-## Placeholders
-
-Examples use **slots in angle brackets** that you replace with real names from your codebase. The casing of the slot tells you the casing of the replacement.
-
-| Slot | Replace with | Example replacement |
-| --- | --- | --- |
-| `<feature>` | a feature folder | `billing`, `auth` |
-| `<Screen>` | a routed screen | `CheckoutScreen` |
-| `<Component>` | a presentational component | `PriceTag` |
-| `<hook>` / `use<Name>` | a hook | `usePaymentMethod` |
-| `<model>` / `<Model>` | a data model/entity (field vs type) | `paymentMethod` / `PaymentMethod` |
-| `<name>` / `<Name>` / `<NAME>` | a generic identifier (kebab / Pascal / SCREAMING) | `billing-address` / `BillingAddress` / `EMPTY_ADDRESS` |
-| `<token>` | a design token | `colors.surface` |
-
-**Fixed, non-slot names** are only framework primitives you don't own — React Native primitives (`View`, `Text`, `Pressable`, `StyleSheet`, `useWindowDimensions`, `useColorScheme`, `Platform`, `SafeAreaView`), framework hooks, and the navigation library (e.g. React Navigation).
-
-## Document structure
-
-Convention docs follow a standard skeleton: a title + one-paragraph intro, then one `## <Topic>` section per rule, each with **`### Rule` → `### Why` → `### How to apply` → `### Exceptions`** (omit a part when it doesn't apply). Principle/overview docs are lists by nature and don't use this skeleton.
-
-## Architecture
-
-- [design-principles.md](architecture/design-principles.md) — SOLID and architectural principles for component-based mobile UIs.
-- [project-structure.md](architecture/project-structure.md) — Feature-first source tree: one folder per feature under `src/features/` (screens + components), a `src/navigation/` tree, and a single `src/shared/`.
-- [component-conventions.md](architecture/component-conventions.md) — Screens vs. components; one return statement, no hardcoded values, when to extract logic.
-- [file-conventions.md](architecture/file-conventions.md) — One artifact per file, where each kind lives, and naming.
-- [shared-module-usage.md](architecture/shared-module-usage.md) — Reuse the shared primitives instead of hand-rolling; revise the shared artifact when new behavior helps every consumer.
-- [i18n.md](architecture/i18n.md) — User-facing copy comes from i18n keys; English default, device-locale aware, RTL-ready.
-
-## Design system
-
-- [design-tokens.md](design-system/design-tokens.md) — Tokens as a single TypeScript theme object: colors, spacing, type, radii, shadow/elevation, the z-index/elevation scale, and size classes (the one source for phone/tablet thresholds).
-- [theming.md](design-system/theming.md) — A theme is a set of token values supplied through a theme provider; one default theme, system-color-scheme aware, extensible without touching components.
-
-## Patterns
-
-- [responsiveness.md](patterns/responsiveness.md) — Flex-first adaptive layout, `useWindowDimensions`, safe areas, orientation, density, platform differences, and font scaling.
+- **Architecture** — design principles, feature-first project structure, screen/component conventions, file conventions, shared-module usage, i18n.
+- **Design system** — design tokens (the single source for visual values) and theming (default theme, extensible).
+- **Patterns** — adaptive layout across screen sizes, orientations, densities, and configuration changes.
