@@ -1,6 +1,6 @@
 # API docs
 
-Conventions for the backend (`apps/api`), organized as **one module per feature**. The same architecture is expressed for two backend stacks — pick the one you're building on. The *principles* are shared; the *idioms* are tailored to each stack.
+Conventions for the backend (`apps/api`), organized as **one module per feature**. The same architecture is expressed for three backend stacks — pick the one you're building on. The *principles* are shared; the *idioms* are tailored to each stack.
 
 For the frontends see [web-ui](../web-ui/README.md) and [mobile-ui](../mobile-ui/README.md). For the repo-wide layout and cross-app `shared/` module, see the [root README](../../../README.md) and [shared/README.md](../shared/README.md).
 
@@ -8,6 +8,7 @@ For the frontends see [web-ui](../web-ui/README.md) and [mobile-ui](../mobile-ui
 
 - [typescript-nestjs/](typescript-nestjs/README.md) — **TypeScript + NestJS**. DI container, decorators, `ResponseBase`, the `DB_MODELS_SYMBOL` data-access provider, `Symbol` injection tokens; database-agnostic.
 - [java-spring-boot/](java-spring-boot/README.md) — **Java + Spring Boot**. Constructor injection, `@RestController`/`@Service`/`@Repository` layering, a `ResponseBase` record, Spring Data repositories, `@ConfigurationProperties`.
+- [php-laravel/](php-laravel/README.md) — **PHP + Laravel**. Service-container injection, controller/service/Eloquent layering, Form Requests + API Resources, a `ResponseBase` readonly class, tagged-binding strategies.
 
 ## What every stack covers
 
