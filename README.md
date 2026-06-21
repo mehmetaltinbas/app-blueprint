@@ -7,7 +7,8 @@ Architecture and design docs for AI-assisted code generation — a **monorepo bl
 ### Full edition — [`premium/`](premium/)
 
 - [docs/api](premium/docs/api/README.md) — backend conventions (`apps/api`): architecture, patterns, model/file/code conventions, testing.
-- [docs/ui](premium/docs/ui/README.md) — frontend conventions (`apps/ui`): principles, component/file conventions, the design system, responsiveness.
+- [docs/web-ui](premium/docs/web-ui/README.md) — web frontend conventions (`apps/web-ui`): principles, component/file conventions, the design system, responsiveness.
+- [docs/mobile-ui](premium/docs/mobile-ui/README.md) — mobile frontend conventions (`apps/mobile-ui`, React Native): the same principles in native-mobile idioms (theme object, flex layout, navigation).
 - [docs/shared](premium/docs/shared/README.md) — the shared module: the API-contract single source and other cross-app artifacts.
 - [claude-code](premium/claude-code/README.md) — driving the agent: prompting habits, skills, and slash commands.
 
@@ -23,8 +24,8 @@ One repository, with every deployable app under `apps/` and all cross-app code i
 ```
 apps/
   api/         backend — TypeScript + NestJS, one module per feature
-  ui/          web frontend — component-based UI, styled with Tailwind CSS
-  mobile-ui/   (optional) mobile frontend — consumes the same shared contracts
+  web-ui/      web frontend — component-based UI, styled with Tailwind CSS
+  mobile-ui/   mobile frontend — component-based (React Native), consumes the same shared contracts
 shared/        cross-app code: DTOs/contracts, enums, types, constants, pure utils
 ```
 
@@ -41,8 +42,8 @@ The whole blueprint is built around *one authoritative place per concern*, so no
 | Cross-app enums, types, constants | `shared/` |
 | Service response envelope | `ResponseBase` (see [code-conventions.md](premium/docs/api/architecture/code-conventions.md#responsebase)) |
 | Data access | the `DB_MODELS_SYMBOL` provider (see [database-provider.md](premium/docs/api/architecture/database-provider.md)) |
-| Visual values (color, spacing, type, z-index, breakpoints) | design tokens (see [design-tokens.md](premium/docs/ui/design-system/design-tokens.md)) |
-| Theme | the token value sets (see [theming.md](premium/docs/ui/design-system/theming.md)) |
-| User-facing copy | i18n keys (see [i18n.md](premium/docs/ui/architecture/i18n.md)) |
+| Visual values (color, spacing, type, z-index) | design tokens — web ([design-tokens.md](premium/docs/web-ui/design-system/design-tokens.md)), mobile ([design-tokens.md](premium/docs/mobile-ui/design-system/design-tokens.md)) |
+| Theme | the token value sets (web [theming.md](premium/docs/web-ui/design-system/theming.md), mobile [theming.md](premium/docs/mobile-ui/design-system/theming.md)) |
+| User-facing copy | i18n keys (web [i18n.md](premium/docs/web-ui/architecture/i18n.md), mobile [i18n.md](premium/docs/mobile-ui/architecture/i18n.md)) |
 
 Each docs folder's `README.md` carries its own **Placeholders** legend (slots you replace with real names) and **Document structure** convention — read it first.

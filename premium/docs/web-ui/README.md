@@ -1,6 +1,8 @@
-# UI docs
+# Web UI docs
 
-Conventions for the web frontend (`apps/ui`) — a **component-based UI** organized as **one module per feature**. The docs are **framework-agnostic** — the rules apply whether components are written in React, Vue, Svelte, or Angular. "Component" means a UI unit; "hook" means a reusable unit of stateful logic (a hook, composable, or store). Styling examples use **Tailwind CSS**, which is itself framework-agnostic.
+Conventions for the **web** frontend (`apps/web-ui`) — a **component-based UI** organized as **one module per feature**. The docs are **framework-agnostic** — the rules apply whether components are written in React, Vue, Svelte, or Angular. "Component" means a UI unit; "hook" means a reusable unit of stateful logic (a hook, composable, or store). Styling examples use **Tailwind CSS**, which is itself framework-agnostic.
+
+The mobile frontend has its own tailored set — see [mobile-ui](../mobile-ui/README.md). Same principles, native-mobile idioms.
 
 For the repository-wide layout and the cross-app `shared/` module, see the [root README](../../../README.md) and [shared/README.md](../shared/README.md).
 
