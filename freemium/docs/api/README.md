@@ -1,0 +1,15 @@
+# API docs
+
+The same architecture, expressed for three backend stacks. Pick the one you're building on — the *principles* are shared, the *idioms* are tailored to each stack.
+
+## Stacks
+
+- [typescript-nestjs/](typescript-nestjs/README.md) — **TypeScript + NestJS**. Module-per-feature, DI container, decorators, `ResponseBase`, `Symbol` injection tokens.
+- [typescript-nextjs/](typescript-nextjs/README.md) — **TypeScript + Next.js** (App Router). Route handlers / server actions, thin handlers over service functions, `@/` imports, single-instance client modules (no DI container).
+- [python-fastapi/](python-fastapi/README.md) — **Python + FastAPI**. Routers per feature, Pydantic schemas, `Depends`-based dependency injection, `snake_case`, `response_model`.
+
+## What every stack covers
+
+- **design-principles** — SOLID + architectural principles, in that stack's idiom.
+- **file-conventions** — one artifact per file, dedicated directories per kind, naming.
+- **code-conventions** — the response envelope, import discipline, and how dependencies are wired.
