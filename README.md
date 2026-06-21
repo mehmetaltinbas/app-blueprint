@@ -6,7 +6,7 @@ Architecture and design docs for AI-assisted code generation — a **monorepo bl
 
 ### Full edition — [`premium/`](premium/)
 
-- [docs/api](premium/docs/api/README.md) — backend conventions (`apps/api`): architecture, patterns, model/file/code conventions, testing.
+- [docs/api](premium/docs/api/README.md) — backend conventions (`apps/api`) for two stacks (TypeScript + NestJS, Java + Spring Boot): architecture, patterns, model/file/code conventions, testing.
 - [docs/web-ui](premium/docs/web-ui/README.md) — web frontend conventions (`apps/web-ui`): principles, component/file conventions, the design system, responsiveness.
 - [docs/mobile-ui](premium/docs/mobile-ui/README.md) — mobile frontend conventions (`apps/mobile-ui`, React Native): the same principles in native-mobile idioms (theme object, flex layout, navigation).
 - [docs/shared](premium/docs/shared/README.md) — the shared module: the API-contract single source and other cross-app artifacts.
@@ -40,8 +40,8 @@ The whole blueprint is built around *one authoritative place per concern*, so no
 | --- | --- |
 | API request/response contracts | `shared/` DTOs (see [docs/shared](premium/docs/shared/README.md)) |
 | Cross-app enums, types, constants | `shared/` |
-| Service response envelope | `ResponseBase` (see [code-conventions.md](premium/docs/api/architecture/code-conventions.md#responsebase)) |
-| Data access | the `DB_MODELS_SYMBOL` provider (see [database-provider.md](premium/docs/api/architecture/database-provider.md)) |
+| Service response envelope | `ResponseBase` (per stack — see [api](premium/docs/api/README.md)) |
+| Data access | the data-access seam (per stack — see [api](premium/docs/api/README.md)) |
 | Visual values (color, spacing, type, z-index) | design tokens — web ([web-ui](premium/docs/web-ui/design-system/design-tokens.md)), mobile (per stack — see [mobile-ui](premium/docs/mobile-ui/README.md)) |
 | Theme | the token value sets — web ([web-ui](premium/docs/web-ui/design-system/theming.md)), mobile ([mobile-ui](premium/docs/mobile-ui/README.md)) |
 | User-facing copy | i18n keys — web ([web-ui](premium/docs/web-ui/architecture/i18n.md)), mobile ([mobile-ui](premium/docs/mobile-ui/README.md)) |

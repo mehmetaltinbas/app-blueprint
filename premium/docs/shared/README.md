@@ -75,7 +75,7 @@ async <action>(@Body() body: <Action>RequestDto): Promise<<Action>ResponseDto> {
 <action>(body: <Action>RequestDto): Promise<<Action>ResponseDto> { ... }
 ```
 
-- DTO field names follow the **wire** naming convention (e.g. foreign keys as `<relation>Id`) — see [api/architecture/database-models.md](../api/architecture/database-models.md).
+- DTO field names follow the **wire** naming convention (e.g. foreign keys as `<relation>Id`) — see [api/.../database-models.md](../api/typescript-nestjs/architecture/database-models.md).
 - Enums referenced by a contract live in `shared/enums/` so both sides import the same values, never a duplicated string union.
 
 ### Exceptions
@@ -84,4 +84,4 @@ async <action>(@Body() body: <Action>RequestDto): Promise<<Action>ResponseDto> {
 
 ## File conventions
 
-`shared/` follows the same **one-artifact-per-file** rule and directory layout as the apps — one DTO, enum, type, constant, or util per file; no barrels. See [api/architecture/file-conventions.md](../api/architecture/file-conventions.md).
+`shared/` follows the same **one-artifact-per-file** rule and directory layout as the apps — one DTO, enum, type, constant, or util per file; no barrels. See [api/.../file-conventions.md](../api/typescript-nestjs/architecture/file-conventions.md).

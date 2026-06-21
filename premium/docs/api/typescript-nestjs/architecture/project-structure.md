@@ -53,4 +53,4 @@ src/
 
 ### Exceptions
 
-- **Two different `shared/`s.** This `src/shared/` (cross-cutting code *within* the API app) is distinct from the repository-level `shared/` module that holds cross-**app** contracts (the API request/response DTOs shared with the UI). See the [root README](../../../../README.md) and [shared/README.md](../../shared/README.md). Put inter-app contracts in the repo-level `shared/`; put intra-app plumbing in `src/shared/`.
+- **Two different `shared/`s.** This `src/shared/` (cross-cutting code *within* the API app) is distinct from the repository-level `shared/` module that holds cross-**app** contracts (the API request/response DTOs shared with the UI). See the [root README](../../../../../README.md) and [shared/README.md](../../../shared/README.md). Put inter-app contracts in the repo-level `shared/`; put intra-app plumbing in `src/shared/`.
