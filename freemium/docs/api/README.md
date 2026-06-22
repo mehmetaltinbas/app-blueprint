@@ -1,11 +1,12 @@
 # API docs
 
-The same architecture, expressed for five backend stacks. Pick the one you're building on — the *principles* are shared, the *idioms* are tailored to each stack.
+The same architecture, expressed for six backend stacks. Pick the one you're building on — the *principles* are shared, the *idioms* are tailored to each stack.
 
 ## Stacks
 
 - [typescript-nestjs/](typescript-nestjs/README.md) — **TypeScript + NestJS**. Module-per-feature, DI container, decorators, `ResponseBase`, `Symbol` injection tokens.
 - [typescript-nextjs/](typescript-nextjs/README.md) — **TypeScript + Next.js** (App Router). Route handlers / server actions, thin handlers over service functions, `@/` imports, single-instance client modules (no DI container).
+- [typescript-expressjs/](typescript-expressjs/README.md) — **TypeScript + Express**. Router/controller/service/repository layering, composition-root wiring (no DI container), thin handlers + error middleware.
 - [python-fastapi/](python-fastapi/README.md) — **Python + FastAPI**. Routers per feature, Pydantic schemas, `Depends`-based dependency injection, `snake_case`, `response_model`.
 - [java-spring-boot/](java-spring-boot/README.md) — **Java + Spring Boot**. `@RestController`/`@Service`/`@Repository` layering, constructor injection, a `ResponseBase` record, Spring Data repositories.
 - [php-laravel/](php-laravel/README.md) — **PHP + Laravel**. Controller/service/Eloquent layering, service-container injection, Form Requests + API Resources, a `ResponseBase` readonly class.
