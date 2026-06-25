@@ -4,6 +4,8 @@ Integration tests boot the real Spring context against a real database and drive
 
 ## Test layers
 
+**Use whichever layers fit your project — run one, some, or all.** A thin CRUD service might run only integration tests; a calculation-heavy domain leans on unit tests; a multi-repo or polyglot setup adds a contract layer. The blueprint describes each layer and when it pays off — you choose the mix.
+
 Coverage is **integration-first** (the "testing trophy", not a unit-heavy pyramid) — but integration isn't the only layer:
 
 - **Unit tests** — plain JUnit, no Spring context — for *pure, branchy logic*: strategy beans, mappers, calculators and money/date math, validators. See [Unit tests](#unit-tests).

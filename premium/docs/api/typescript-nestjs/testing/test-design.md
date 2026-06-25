@@ -4,6 +4,8 @@ End-to-end tests boot the real Nest application against a real database and driv
 
 ## Test layers
 
+**Use whichever layers fit your project — run one, some, or all.** A thin CRUD service might run only end-to-end tests; a calculation-heavy domain leans on unit tests; a multi-repo or polyglot setup adds a contract layer. The blueprint describes each layer and when it pays off — you choose the mix.
+
 Coverage is **end-to-end-first** (the "testing trophy", not a unit-heavy pyramid) — most coverage comes from the e2e specs below. But e2e isn't the only layer:
 
 - **Unit tests** — isolated, fast, no app boot — for *pure, branchy logic*: strategy implementations, mappers, calculators and money/date math, validators, non-trivial utilities. See [Unit tests](#unit-tests).

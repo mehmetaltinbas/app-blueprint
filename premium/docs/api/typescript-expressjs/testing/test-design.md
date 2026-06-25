@@ -4,6 +4,8 @@ Integration tests drive the real Express app over HTTP against a real database. 
 
 ## Test layers
 
+**Use whichever layers fit your project — run one, some, or all.** A thin CRUD service might run only integration tests; a calculation-heavy domain leans on unit tests; a multi-repo or polyglot setup adds a contract layer. The blueprint describes each layer and when it pays off — you choose the mix.
+
 Coverage is **integration-first** (the "testing trophy", not a unit-heavy pyramid) — but integration isn't the only layer:
 
 - **Unit tests** — isolated, fast, no I/O — for *pure, branchy logic*: strategy implementations, calculators and money/date math, mappers/serializers, validators, non-trivial utilities. See [Unit tests](#unit-tests).

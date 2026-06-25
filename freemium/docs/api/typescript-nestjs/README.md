@@ -24,3 +24,4 @@ Convention docs follow **`### Rule` → `### Why` → `### How to apply` → `##
 - [design-principles.md](design-principles.md) — SOLID + architectural principles.
 - [file-conventions.md](file-conventions.md) — one artifact per file, directories per kind, naming.
 - [code-conventions.md](code-conventions.md) — `ResponseBase` return envelope, absolute `src/` imports, `Symbol` injection tokens.
+- [test-design.md](test-design.md) — how the test suite is structured; pick the layers that fit (unit / integration / contract).

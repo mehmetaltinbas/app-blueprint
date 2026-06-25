@@ -25,3 +25,4 @@ Convention docs follow **`### Rule` → `### Why` → `### How to apply` → `##
 - [design-principles.md](design-principles.md) — SOLID + architectural principles, Next-idiomatic.
 - [file-conventions.md](file-conventions.md) — routing files vs. one-artifact-per-file library code; `@/` imports.
 - [code-conventions.md](code-conventions.md) — the `ResponseBase` envelope over `NextResponse`, thin route handlers, single-instance client modules.
+- [test-design.md](test-design.md) — how the test suite is structured; pick the layers that fit (unit / integration / contract).

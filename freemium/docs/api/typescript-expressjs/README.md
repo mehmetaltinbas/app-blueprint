@@ -24,3 +24,4 @@ Convention docs follow **`### Rule` → `### Why` → `### How to apply` → `##
 - [design-principles.md](design-principles.md) — SOLID + architectural principles for a layered Express codebase.
 - [file-conventions.md](file-conventions.md) — one export per file, dedicated directories per kind, naming.
 - [code-conventions.md](code-conventions.md) — the `ResponseBase` envelope, thin controllers + error middleware, composition-root injection.
+- [test-design.md](test-design.md) — how the test suite is structured; pick the layers that fit (unit / integration / contract).

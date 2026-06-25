@@ -24,3 +24,4 @@ Convention docs follow **`### Rule` → `### Why` → `### How to apply` → `##
 - [design-principles.md](design-principles.md) — SOLID + architectural principles, FastAPI-idiomatic.
 - [file-conventions.md](file-conventions.md) — one artifact per module, packages per kind, `snake_case`, minimal `__init__.py`.
 - [code-conventions.md](code-conventions.md) — the `ResponseBase` Pydantic envelope, absolute imports, `Depends` injection.
+- [test-design.md](test-design.md) — how the test suite is structured; pick the layers that fit (unit / integration / contract).

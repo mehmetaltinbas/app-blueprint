@@ -4,6 +4,8 @@ Feature tests boot the real Laravel application against a real database and driv
 
 ## Test layers
 
+**Use whichever layers fit your project — run one, some, or all.** A thin CRUD service might run only feature tests; a calculation-heavy domain leans on unit tests; a multi-repo or polyglot setup adds a contract layer. The blueprint describes each layer and when it pays off — you choose the mix.
+
 Coverage is **feature-test-first** (the "testing trophy", not a unit-heavy pyramid) — but feature tests aren't the only layer:
 
 - **Unit tests** — `tests/Unit`, no app boot, no DB — for *pure, branchy logic*: strategy classes, mappers/transformers, calculators and money/date math, value objects, validators. See [Unit tests](#unit-tests).
