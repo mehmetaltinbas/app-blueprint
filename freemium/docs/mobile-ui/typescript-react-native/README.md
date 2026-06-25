@@ -25,3 +25,4 @@ Convention docs follow **`### Rule` → `### Why` → `### How to apply` → `##
 - [design-principles.md](design-principles.md) — SOLID + architectural principles for component-based mobile UIs.
 - [component-conventions.md](component-conventions.md) — Screens vs. components; one return statement, no hardcoded values, when to extract logic.
 - [file-conventions.md](file-conventions.md) — One artifact per file, where each kind lives, and naming.
+- [testing.md](testing.md) — minimal, critical-operations-only UI testing (one e2e per critical flow + a few unit tests).

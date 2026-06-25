@@ -49,3 +49,7 @@ Convention docs follow a standard skeleton: a title + one-paragraph intro, then 
 ## Patterns
 
 - [responsiveness.md](patterns/responsiveness.md) — Flex-first adaptive layout, `useWindowDimensions`, safe areas, orientation, density, platform differences, and font scaling.
+
+## Testing
+
+- [testing.md](testing.md) — minimal, critical-operations-only UI testing (one e2e per critical flow + a few unit tests).

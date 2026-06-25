@@ -25,3 +25,4 @@ Convention docs follow **`### Rule` → `### Why` → `### How to apply` → `##
 - [design-principles.md](design-principles.md) — SOLID + architectural principles for Kotlin/Android MVVM.
 - [component-conventions.md](component-conventions.md) — Screens (Fragments) vs. views; logic in ViewModels; ViewBinding.
 - [file-conventions.md](file-conventions.md) — One public class per `.kt` file; resource naming.
+- [testing.md](testing.md) — minimal, critical-operations-only UI testing (one e2e per critical flow + a few unit tests).

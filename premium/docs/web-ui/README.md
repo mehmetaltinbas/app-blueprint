@@ -61,3 +61,7 @@ Short single-rule docs may use the four `###` headings directly under the title 
 ## Patterns
 
 - [responsiveness.md](patterns/responsiveness.md) — Mobile-first, Tailwind breakpoints, fluid sizing, and breakpoint-driven layout shifts.
+
+## Testing
+
+- [testing.md](testing.md) — minimal, critical-operations-only UI testing (one e2e per critical flow + a few unit tests).

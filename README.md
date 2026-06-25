@@ -6,7 +6,7 @@ Architecture and design docs for AI-assisted code generation — a stack-tailore
 
 ### Full edition — [`premium/`](premium/)
 
-- [docs/api](premium/docs/api/README.md) — backend conventions (`apps/api`) for four stacks (TypeScript + NestJS, TypeScript + Express, Java + Spring Boot, PHP + Laravel): architecture, patterns, model/file/code conventions, testing.
+- [docs/api](premium/docs/api/README.md) — backend conventions (`apps/api`) for six stacks (TypeScript + NestJS / Express / Next.js, Python + FastAPI, Java + Spring Boot, PHP + Laravel): architecture, patterns, model/file/code conventions, testing.
 - [docs/web-ui](premium/docs/web-ui/README.md) — web frontend conventions (`apps/web-ui`): principles, component/file conventions, the design system, responsiveness.
 - [docs/mobile-ui](premium/docs/mobile-ui/README.md) — mobile frontend conventions (`apps/mobile-ui`) for two stacks (TypeScript + React Native, Kotlin + XML): the same principles in native-mobile idioms.
 - [docs/shared](premium/docs/shared/README.md) — the shared module: the API-contract single source and other cross-app artifacts.

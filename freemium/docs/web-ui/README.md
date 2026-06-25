@@ -25,3 +25,4 @@ Convention docs follow a standard skeleton: a title + one-paragraph intro, then 
 - [design-principles.md](architecture/design-principles.md) — SOLID and architectural principles for component-based UIs.
 - [component-conventions.md](architecture/component-conventions.md) — How a component is authored: one return statement, no hardcoded values, when to extract logic.
 - [file-conventions.md](architecture/file-conventions.md) — One artifact per file (and nothing else), where each kind lives, and naming.
+- [testing.md](testing.md) — minimal, critical-operations-only UI testing (one e2e per critical flow + a few unit tests).
