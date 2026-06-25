@@ -6,12 +6,10 @@ Copy-paste reference for both products. Checkboxes are intentionally omitted. Pr
 
 | Product / Version | Launch | Later |
 | --- | --- | --- |
-| Free | $0 (or PWYW, min $0, suggested $5) | — |
-| Frontend | $19 | $24 |
-| Backend | $29 | $39 |
-| Full (best value) | $39 | $49 |
-
-First-week launch code: `LAUNCH` (~30% off) → Full ≈ $27, Backend ≈ $20, Frontend ≈ $13.
+| Free | $0 | — |
+| Frontend | $15 | $18 |
+| Backend | $20 | $24 |
+| Full (best value) | $28 | $36 |
 
 The paid product uses **base price $0**; each version's **"additional amount"** is its price above.
 
@@ -112,14 +110,14 @@ Make your AI coding agent build your way.
 
 App Blueprint is a complete architecture & design system — stack-tailored conventions that make Claude Code (or a new teammate) produce consistent, idiomatic code, plus the workflow for driving the agent against them.
 
-13 stacks. One consistent Rule → Why → How → Exceptions format. Slot-based placeholders you fill with your own names. Topology-agnostic (monorepo, multi-repo, codegen, or single app). Includes the Claude Code prompting playbook, skills, slash commands, and a copy-paste CLAUDE.md. Free lifetime updates.
+13 stacks. One consistent Rule → Why → How → Exceptions format. Slot-based placeholders you fill with your own names. Topology-agnostic (monorepo, multi-repo, codegen, or single app). Includes the Claude Code prompting playbook, skills, slash commands, and a copy-paste CLAUDE.md.
 
-Pick the layer you build in — or get the lot.
+Pick the layer you build in — or get the lot. Ignore the stacks you don't use. Free lifetime updates.
 ```
 
 **Pricing**
 ```
-Base price $0; set each version's additional amount (Frontend $19, Backend $29, Full $39).
+Base price $0; set each version's additional amount (Frontend $15, Backend $20, Full $28).
 ```
 
 **Cover** — dark banner: title + stack logos + tagline. **Thumbnail** — wordmark on dark.
@@ -135,7 +133,7 @@ Frontend
 
 **Additional amount**
 ```
-19
+15
 ```
 
 **Maximum number of purchases**
@@ -143,15 +141,9 @@ Frontend
 indefinite
 ```
 
-**Description**
+**Description** (≤255 chars)
 ```
-Full frontend architecture for web and mobile.
-
-• Web — component-based UI (React, Vue, Svelte, or Angular) + Tailwind: design principles, component & file conventions, the design-token single source, theming, responsiveness, i18n, shared-module reuse, critical-path testing.
-• Mobile — 5 stacks: React Native, Kotlin/XML, Kotlin/Compose, Swift/SwiftUI, Flutter — the same principles in each platform's native idioms.
-• The Claude Code workflow — prompting playbook, skills, slash commands, and a ready-to-copy CLAUDE.md.
-
-Ignore the stacks you don't use. Free lifetime updates.
+Full frontend architecture — web + 5 mobile stacks (React Native, Kotlin/XML, Kotlin/Compose, Swift/SwiftUI, Flutter). Component & file conventions, the design-token single source, theming, responsiveness, i18n + the Claude Code workflow.
 ```
 
 **Content**
@@ -168,7 +160,7 @@ Backend
 
 **Additional amount**
 ```
-29
+20
 ```
 
 **Maximum number of purchases**
@@ -176,16 +168,9 @@ Backend
 indefinite
 ```
 
-**Description**
+**Description** (≤255 chars)
 ```
-Full backend architecture for your stack — and seven others.
-
-• 8 stacks — TypeScript (NestJS · Express · Next.js), Python (FastAPI), Java (Spring Boot), PHP (Laravel), Go (Gin), C# (ASP.NET Core).
-• Per stack — feature-first structure, module & model ownership, the data-access seam, the strategy pattern, public-access pattern, model/code/file conventions, no-hardcoded-values, and a layered testing strategy (unit / integration / contract).
-• The shared API contract single source + a repository-topology guide (monorepo, multi-repo, codegen, single app).
-• The Claude Code workflow — prompting playbook, skills, slash commands, and a ready-to-copy CLAUDE.md.
-
-Ignore the stacks you don't use. Free lifetime updates.
+Full backend architecture for 8 stacks — NestJS, Express, Next.js, FastAPI, Spring Boot, Laravel, Go (Gin), C# (ASP.NET Core). Per stack: feature-first layout, model ownership, data access, strategy & public-access patterns, testing + Claude Code.
 ```
 
 **Content**
@@ -202,7 +187,7 @@ Full (best value)
 
 **Additional amount**
 ```
-39
+28
 ```
 
 **Maximum number of purchases**
@@ -210,13 +195,9 @@ Full (best value)
 indefinite
 ```
 
-**Description**
+**Description** (≤255 chars)
 ```
-Everything — backend and frontend, for less than buying both.
-
-All 8 backend stacks + the shared API-contract single source + the topology guide, and the web frontend + all 5 mobile stacks (design system, theming, i18n, responsiveness). Plus the complete Claude Code automation — prompting, skills, slash commands, and a copy-paste CLAUDE.md.
-
-The whole system, one coherent blueprint. Free lifetime updates.
+Everything — backend + frontend, for less than buying both. All 8 backend stacks + the shared API contract + topology guide; the web frontend + all 5 mobile stacks; the design system, testing, and the full Claude Code automation.
 ```
 
 **Content**
