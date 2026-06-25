@@ -1,6 +1,6 @@
 # Prompting
 
-How to write prompts for Claude Code so it does what you mean and stays inside the documented architecture. Three habits carry most of the weight: **bullet-per-intent**, the **plan-mode review loop**, and the **interview** move.
+How to write prompts for Claude Code so it does what you mean and stays inside the documented architecture. Three habits carry most of the weight — **bullet-per-intent**, the **plan-mode review loop**, and the **interview** move — plus two guardrails: **never let the agent decide alone**, and **end with a smoke-test checklist**.
 
 ## One bullet per thing you want done
 
@@ -77,6 +77,41 @@ make me a detailed interview about this for the decisions that I need to make
 2. Answer the questions (bullets again).
 3. Feed your answers into the plan-mode review loop above.
 
+## Never let the agent decide alone
+
+### The guardrail
+
+The agent works through *implementation* decisions on its own — variable names, where a helper lives, how to wire a loop. But a **consequential decision** — anything that shapes the architecture, the data model, the public API/contract, scope, money, security, or UX — is **yours to make**. The agent must **stop and interview you** when it hits one, not pick a default and move on.
+
+The "interview me" move above is for when *you* already know it's unclear. This guardrail is the standing rule that makes the *agent* surface the forks *you* might not have spotted.
+
+### Why
+
+- A silent default on a consequential fork is the most expensive kind of rework — it's woven through many files before you notice.
+- The agent is good at *finding* the decision points; it's not the one who should *resolve* them. Keep the judgment with the person who owns the product.
+
+### How to apply
+
+- State it up front (and in `CLAUDE.md` so it's standing): *"Never make a consequential decision unilaterally — list the options with trade-offs and ask me first."*
+- In the plan-mode review, scan the plan for **silent assumptions** ("it picked X without asking") and push back: *"you assumed X — give me the options instead."*
+- When the agent does ask, answer in bullets, then feed it back through the plan-mode loop.
+
+## End with a smoke-test checklist
+
+### The habit
+
+After an implementation lands, have the agent produce a **short, high-level smoke-test checklist** — the handful of things to click, run, or hit to confirm the change actually works end to end. **Not** detailed test cases or step-by-step QA scripts; a quick "does it work?" list you can run in a minute.
+
+### Why
+
+- The fastest way to catch a broken happy-path before you move on, without writing (or reading) a full test plan.
+- Keeping it high-level means you'll actually run it; a 30-step script gets skipped.
+
+### How to apply
+
+- Ask at the end: *"give me a short smoke-test checklist for what you just built — high level, not detailed."* Or run [`/smoke`](commands.md#a-command-for-the-smoke-test-checklist).
+- To make it automatic, add the same instruction to `CLAUDE.md` so every implementation ends with the checklist.
+
 ## Quick reference
 
 | Situation | Move |
@@ -84,5 +119,7 @@ make me a detailed interview about this for the decisions that I need to make
 | Several things to do at once | One bullet per intent, each concrete |
 | Any non-trivial change | Plan mode → "align with documented architecture" → accept |
 | Goal not fully decided | "make me a detailed interview about this…" first |
+| A consequential decision appears | Stop and interview — never let the agent decide alone |
+| Just finished an implementation | Ask for a short smoke-test checklist (`/smoke`) |
 | Accepting a prior suggestion | Quote it verbatim with `onto: "…"` |
 | Reporting a bug | Give the symptom + a real id/file/sample |

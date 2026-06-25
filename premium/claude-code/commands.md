@@ -46,6 +46,38 @@ Then:
 /interview add saved-payment-methods to checkout
 ```
 
+### A command for the smoke-test checklist
+
+Create `.claude/commands/smoke.md`:
+
+```md
+The implementation is done. Give me a SHORT, high-level smoke-test checklist —
+the handful of things to click, run, or hit to confirm it works end to end.
+Keep it to quick "does it work?" checks, not detailed test cases or QA scripts.
+List the critical happy path first, then the one or two edge cases most likely
+to break.
+```
+
+Then, after the agent finishes building:
+
+```
+/smoke
+```
+
+This is the ["end with a smoke-test checklist" habit](prompting.md#end-with-a-smoke-test-checklist) as one keystroke. To run it automatically on every implementation, put the same instruction in `CLAUDE.md` instead of (or as well as) the command.
+
+### A standing guardrail, not a command
+
+Some rules should hold on *every* prompt without you typing anything — put those in `CLAUDE.md`, the file the agent always reads, rather than a slash command. The key one for this blueprint:
+
+```md
+Never make a consequential decision (architecture, data model, public
+contract, scope, security, UX) unilaterally. When you hit one, stop and list
+the options with trade-offs and ask me — do not pick a default and continue.
+```
+
+See [Never let the agent decide alone](prompting.md#never-let-the-agent-decide-alone).
+
 ### Built-in commands you'll reach for
 
 - **Plan mode** — propose changes without editing, so you can review and run the alignment loop first. (Toggle it on, describe the work, review the plan.)
