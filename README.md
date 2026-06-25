@@ -6,9 +6,9 @@ Architecture and design docs for AI-assisted code generation — a stack-tailore
 
 ### Full edition — [`premium/`](premium/)
 
-- [docs/api](premium/docs/api/README.md) — backend conventions (`apps/api`) for six stacks (TypeScript + NestJS / Express / Next.js, Python + FastAPI, Java + Spring Boot, PHP + Laravel): architecture, patterns, model/file/code conventions, testing.
+- [docs/api](premium/docs/api/README.md) — backend conventions (`apps/api`) for eight stacks (TypeScript + NestJS / Express / Next.js, Python + FastAPI, Java + Spring Boot, PHP + Laravel, Go + Gin, C# + ASP.NET Core): architecture, patterns, model/file/code conventions, testing.
 - [docs/web-ui](premium/docs/web-ui/README.md) — web frontend conventions (`apps/web-ui`): principles, component/file conventions, the design system, responsiveness.
-- [docs/mobile-ui](premium/docs/mobile-ui/README.md) — mobile frontend conventions (`apps/mobile-ui`) for two stacks (TypeScript + React Native, Kotlin + XML): the same principles in native-mobile idioms.
+- [docs/mobile-ui](premium/docs/mobile-ui/README.md) — mobile frontend conventions (`apps/mobile-ui`) for five stacks (React Native, Kotlin/XML, Kotlin/Compose, Swift/SwiftUI, Flutter): the same principles in native-mobile idioms.
 - [docs/shared](premium/docs/shared/README.md) — the shared module: the API-contract single source and other cross-app artifacts.
 - [claude-code](premium/claude-code/README.md) — driving the agent: prompting habits, skills, and slash commands.
 
@@ -25,7 +25,7 @@ The conventions are **independent of your repository topology** — they hold wh
 apps/
   api/         backend — one module per feature (NestJS / Express / Spring Boot / Laravel)
   web-ui/      web frontend — component-based UI (Tailwind)
-  mobile-ui/   mobile frontend — component-based (React Native or Kotlin/XML)
+  mobile-ui/   mobile frontend — native or cross-platform (React Native, Compose, SwiftUI, Flutter, …)
 shared/        cross-app code: the API contract (DTOs), enums, types, constants, utils
 ```
 

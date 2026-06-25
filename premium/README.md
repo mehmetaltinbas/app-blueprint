@@ -7,9 +7,10 @@ Thanks for picking up the App Blueprint. This is a complete, AI-agent-ready **ar
 ```
 docs/
   api/         backend conventions — pick your stack:
-               typescript-nestjs · typescript-expressjs · java-spring-boot · php-laravel
+               typescript-nestjs · typescript-expressjs · typescript-nextjs · python-fastapi ·
+               java-spring-boot · php-laravel · go-gin · csharp-aspnetcore
   web-ui/      web frontend (component-based + Tailwind)
-  mobile-ui/   mobile frontend — typescript-react-native · kotlin-xml
+  mobile-ui/   mobile frontend — react-native · kotlin-xml · kotlin-compose · swift-swiftui · dart-flutter
   shared/      the API-contract single source + repository-topology guide
 claude-code/   how to drive the agent: prompting, skills, slash commands, a CLAUDE.md template
 ```

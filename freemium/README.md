@@ -8,9 +8,9 @@ Architecture & design conventions that make Claude Code (or a teammate) produce 
 docs/
   api/         backend conventions — pick your stack:
                typescript-nestjs · typescript-expressjs · typescript-nextjs ·
-               python-fastapi · java-spring-boot · php-laravel
+               python-fastapi · java-spring-boot · php-laravel · go-gin · csharp-aspnetcore
   web-ui/      web frontend (component-based + Tailwind)
-  mobile-ui/   mobile frontend — typescript-react-native · kotlin-xml
+  mobile-ui/   mobile frontend — react-native · kotlin-xml · kotlin-compose · swift-swiftui · dart-flutter
 claude-code/   how to drive the agent: the prompting playbook + a CLAUDE.md template
 ```
 

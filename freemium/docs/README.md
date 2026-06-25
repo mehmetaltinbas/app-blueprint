@@ -4,6 +4,6 @@ Architecture & design docs for AI-assisted code generation — written so an AI 
 
 ## Contents
 
-- [api/](api/README.md) — backend foundations for three stacks (TypeScript + NestJS, TypeScript + Next.js, Python + FastAPI): design principles, file conventions, code conventions tailored to each.
-- [web-ui/](web-ui/README.md) — web frontend foundations: design principles, file conventions, component conventions.
-- [mobile-ui/](mobile-ui/README.md) — mobile frontend foundations for two stacks (TypeScript + React Native, Kotlin + XML): design principles, component conventions, file conventions tailored to each.
+- [api/](api/README.md) — backend foundations for eight stacks (NestJS, Express, Next.js, FastAPI, Spring Boot, Laravel, Go + Gin, C# + ASP.NET Core): design principles, file conventions, code conventions, test design tailored to each.
+- [web-ui/](web-ui/README.md) — web frontend foundations: design principles, file conventions, component conventions, testing.
+- [mobile-ui/](mobile-ui/README.md) — mobile frontend foundations for five stacks (React Native, Kotlin/XML, Kotlin/Compose, Swift/SwiftUI, Flutter): design principles, component conventions, file conventions tailored to each.
