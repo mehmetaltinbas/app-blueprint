@@ -59,7 +59,7 @@ public function toArray($request): array
 
 ### Why
 
-- Returning models leaks the persistence shape (hidden columns, loaded relations) onto the wire and couples the API to the schema. A Resource is the stable contract — and the shared DTO/contract lives in the repo-level `shared/` module (see [project-structure.md](project-structure.md#exceptions)).
+- Returning models leaks the persistence shape (hidden columns, loaded relations) onto the wire and couples the API to the schema. A Resource is the stable contract — and the shared DTO/contract lives in a shared contract package (see [project-structure.md](project-structure.md#exceptions)).
 
 ## Mass assignment is explicit
 

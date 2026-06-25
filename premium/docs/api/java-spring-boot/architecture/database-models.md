@@ -51,7 +51,7 @@ public record <Model>Response(Long id, Long <relation>Id, <Enum> status) impleme
 
 ### Why
 
-- Exposing entities leaks the persistence shape (lazy proxies, internal fields) onto the wire and couples the API to the schema. A DTO is the stable contract — and the shared one lives in the repo-level `shared/` module (see [project-structure.md](project-structure.md#exceptions)).
+- Exposing entities leaks the persistence shape (lazy proxies, internal fields) onto the wire and couples the API to the schema. A DTO is the stable contract — and the shared one lives in a shared contract package (see [project-structure.md](project-structure.md#exceptions)).
 
 ## Internal service code
 

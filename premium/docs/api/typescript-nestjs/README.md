@@ -2,7 +2,7 @@
 
 Conventions for the backend (`apps/api`) — a **TypeScript + NestJS** service organized as **one module per feature**. The docs are **database-agnostic** — they describe the shape of the code, not a specific ORM/ODM or database.
 
-This is one backend stack; for the chooser and the alternative (Java + Spring Boot), see the [api index](../README.md). For the repository-wide layout and the cross-app `shared/` module (where the API request/response contracts live as the single source — see [shared/README.md](../../shared/README.md)), see the [root README](../../../../README.md).
+This is one backend stack; for the chooser and the alternative (Java + Spring Boot), see the [api index](../README.md). For the (optional) cross-app contract and repository layout (where the API request/response contracts live as the single source — see [shared/README.md](../../shared/README.md)), see the [root README](../../../../README.md).
 
 The docs are split into two buckets:
 

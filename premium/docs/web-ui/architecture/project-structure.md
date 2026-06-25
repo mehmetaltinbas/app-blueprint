@@ -51,4 +51,4 @@ src/
 ### Exceptions
 
 - **Framework-dictated directories** (`app/` routing in Next.js, a `routes/` tree, `public/` assets) keep the structure the framework requires — they sit alongside `features/` and `shared/`, not inside them.
-- **Two different `shared/`s.** This `src/shared/` (cross-feature code *within* the UI app) is distinct from the repository-level `shared/` module that holds cross-**app** contracts (the DTOs the UI shares with the API). See the [root README](../../../../README.md) and [shared/README.md](../../shared/README.md).
+- **Two different `shared/`s.** This `src/shared/` (cross-feature code *within* the UI app) is distinct from a shared contract package that holds cross-**app** contracts (the DTOs the UI shares with the API). See the [root README](../../../../README.md) and [shared/README.md](../../shared/README.md).

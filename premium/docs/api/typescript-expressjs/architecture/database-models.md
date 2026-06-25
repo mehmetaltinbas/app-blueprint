@@ -40,7 +40,7 @@ function to<Model>Dto(row: <Model>): <Model>Dto {
 
 ### Why
 
-- Returning raw rows leaks the persistence shape (internal columns, loaded relations) onto the wire and couples the API to the schema. A DTO is the stable contract — and the shared one lives in the repo-level `shared/` module (see [project-structure.md](project-structure.md#exceptions)).
+- Returning raw rows leaks the persistence shape (internal columns, loaded relations) onto the wire and couples the API to the schema. A DTO is the stable contract — and the shared one lives in a shared contract package (see [project-structure.md](project-structure.md#exceptions)).
 
 ## DTOs and route params
 

@@ -2,7 +2,7 @@
 
 Conventions for the backend (`apps/api`) built with **PHP + Laravel**, organized as **one module per feature** with the standard controller → service → model (Eloquent) layering. The docs are **database-agnostic** in spirit; examples use **Eloquent**.
 
-This is one backend stack; for the chooser and the alternatives, see the [api index](../README.md). For the repository-wide layout and the cross-app `shared/` module, see the [root README](../../../../README.md) and [shared/README.md](../../shared/README.md).
+This is one backend stack; for the chooser and the alternatives, see the [api index](../README.md). For the (optional) cross-app contract and repository layout, see the [root README](../../../../README.md) and [shared/README.md](../../shared/README.md).
 
 The docs are split into two buckets:
 

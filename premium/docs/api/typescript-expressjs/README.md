@@ -4,7 +4,7 @@ Conventions for the backend (`apps/api`) built with **TypeScript + Express**, or
 
 Express has **no DI container** — dependencies are wired by hand in a **composition root** — so the wiring rules differ from NestJS (see [code-conventions.md](architecture/code-conventions.md)). The *principles* match the other stacks; the *idioms* are Express-native: routers, `(req, res, next)` handlers, and centralized error middleware.
 
-This is one backend stack; for the chooser and the alternatives, see the [api index](../README.md). For the repository-wide layout and the cross-app `shared/` module, see the [root README](../../../../README.md) and [shared/README.md](../../shared/README.md).
+This is one backend stack; for the chooser and the alternatives, see the [api index](../README.md). For the (optional) cross-app contract and repository layout, see the [root README](../../../../README.md) and [shared/README.md](../../shared/README.md).
 
 The docs are split into two buckets:
 

@@ -4,7 +4,7 @@ Conventions for the **mobile** frontend (`apps/mobile-ui`) built with **TypeScri
 
 This is one mobile stack; for the chooser and the alternative (Kotlin + XML), see the [mobile-ui index](../README.md). These mirror the [web UI docs](../../web-ui/README.md) — **same principles, mobile-native idioms.** Where the web uses the DOM, CSS, and Tailwind, this stack uses React Native primitives, a TypeScript theme object, and flex layout.
 
-For the repository-wide layout and the cross-app `shared/` module, see the [root README](../../../../README.md) and [shared/README.md](../../shared/README.md).
+For the (optional) cross-app contract and repository layout, see the [root README](../../../../README.md) and [shared/README.md](../../shared/README.md).
 
 The docs are split into three buckets:
 

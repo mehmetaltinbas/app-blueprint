@@ -59,4 +59,4 @@ A **screen** is a routed destination registered with a navigator; it owns data f
 ### Exceptions
 
 - **Framework/platform directories** (`navigation/`, native config like `ios/`, `android/`, `assets/`) keep the structure the framework/tooling requires — they sit alongside `features/` and `shared/`.
-- **Two different `shared/`s.** This `src/shared/` (cross-feature code *within* the mobile app) is distinct from the repository-level `shared/` module holding cross-**app** contracts (the DTOs the mobile app shares with the API). See the [root README](../../../../../README.md) and [shared/README.md](../../../shared/README.md).
+- **Two different `shared/`s.** This `src/shared/` (cross-feature code *within* the mobile app) is distinct from a shared contract package holding cross-**app** contracts (the DTOs the mobile app shares with the API). See the [root README](../../../../../README.md) and [shared/README.md](../../../shared/README.md).

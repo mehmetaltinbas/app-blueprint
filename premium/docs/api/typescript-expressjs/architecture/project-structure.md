@@ -58,4 +58,4 @@ Dependency wiring happens in **one place** — `composition-root.ts` — which c
 
 ### Exceptions
 
-- **Two different `shared/`s.** This `src/shared/` (cross-cutting code *within* the API app) is distinct from the repository-level `shared/` module holding cross-**app** contracts (the API DTOs shared with the UI). See the [root README](../../../../../README.md) and [shared/README.md](../../../shared/README.md).
+- **Two different `shared/`s.** This `src/shared/` (cross-cutting code *within* the API app) is distinct from a shared contract package holding cross-**app** contracts (the API DTOs shared with the UI). See the [root README](../../../../../README.md) and [shared/README.md](../../../shared/README.md).

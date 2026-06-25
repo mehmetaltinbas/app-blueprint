@@ -1,6 +1,6 @@
 # app-blueprint
 
-Architecture and design docs for AI-assisted code generation — a **monorepo blueprint** for building an application as a set of apps that share one source of truth. Packaged in two editions.
+Architecture and design docs for AI-assisted code generation — a stack-tailored set of conventions that make AI coding agents (and teammates) produce consistent, idiomatic code across your backend and frontend(s). **Topology-agnostic**: the rules hold whether your apps live in one monorepo, in separate repos, or as a single combined app. Packaged in two editions.
 
 ## Editions
 
@@ -8,29 +8,29 @@ Architecture and design docs for AI-assisted code generation — a **monorepo bl
 
 - [docs/api](premium/docs/api/README.md) — backend conventions (`apps/api`) for four stacks (TypeScript + NestJS, TypeScript + Express, Java + Spring Boot, PHP + Laravel): architecture, patterns, model/file/code conventions, testing.
 - [docs/web-ui](premium/docs/web-ui/README.md) — web frontend conventions (`apps/web-ui`): principles, component/file conventions, the design system, responsiveness.
-- [docs/mobile-ui](premium/docs/mobile-ui/README.md) — mobile frontend conventions (`apps/mobile-ui`, React Native): the same principles in native-mobile idioms (theme object, flex layout, navigation).
+- [docs/mobile-ui](premium/docs/mobile-ui/README.md) — mobile frontend conventions (`apps/mobile-ui`) for two stacks (TypeScript + React Native, Kotlin + XML): the same principles in native-mobile idioms.
 - [docs/shared](premium/docs/shared/README.md) — the shared module: the API-contract single source and other cross-app artifacts.
 - [claude-code](premium/claude-code/README.md) — driving the agent: prompting habits, skills, and slash commands.
 
 ### Free edition — [`freemium/`](freemium/)
 
-- [docs](freemium/docs/README.md) — foundational principles and file/code conventions (API in three stacks: NestJS, Next.js, FastAPI; plus UI).
+- [docs](freemium/docs/README.md) — foundational principles and file/code conventions (API in six stacks: NestJS, Express, Next.js, FastAPI, Spring Boot, Laravel; plus web & mobile UI).
 - [claude-code](freemium/claude-code/README.md) — the core prompting habits.
 
 ## What the blueprint covers
 
-One repository, with every deployable app under `apps/` and all cross-app code in a single `shared/` module:
+The conventions are **independent of your repository topology** — they hold whether your apps live in one monorepo, in separate repos, or as a single combined app. For concreteness the docs use a common **(optional)** monorepo layout: each deployable app under `apps/`, with cross-app code in one `shared/` module.
 
 ```
 apps/
-  api/         backend — TypeScript + NestJS, one module per feature
-  web-ui/      web frontend — component-based UI, styled with Tailwind CSS
-  mobile-ui/   mobile frontend — component-based (React Native), consumes the same shared contracts
-shared/        cross-app code: DTOs/contracts, enums, types, constants, pure utils
+  api/         backend — one module per feature (NestJS / Express / Spring Boot / Laravel)
+  web-ui/      web frontend — component-based UI (Tailwind)
+  mobile-ui/   mobile frontend — component-based (React Native or Kotlin/XML)
+shared/        cross-app code: the API contract (DTOs), enums, types, constants, utils
 ```
 
-- **`apps/*`** are independent deployables. They never import each other; anything two apps both need moves down into `shared/`.
-- **`shared/`** is the single source of truth for everything that crosses an app boundary — most importantly the **API contract** (request/response DTOs) that the backend serves and every client app calls. Define it once here, import it everywhere; the apps can never drift.
+- **`apps/*`** are independent deployables that never import each other; anything two apps both need moves into `shared/`.
+- **`shared/`** is the single source of truth for the **API contract** — define it once, consume it everywhere, so server and clients can't drift. Not using a monorepo? Host the contract as a published package or generated clients instead; the *one-definition* rule is what matters, not the folder layout (see [docs/shared](premium/docs/shared/README.md)).
 
 ## Single source of truth
 

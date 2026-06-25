@@ -2,7 +2,7 @@
 
 Conventions for the backend (`apps/api`) built with **Java + Spring Boot**, organized as **one package per feature** with the standard `@RestController` → `@Service` → `@Repository` layering. The docs are **database-agnostic** in spirit; examples use **Spring Data JPA**.
 
-This is one backend stack; for the chooser and the alternative (TypeScript + NestJS), see the [api index](../README.md). For the repository-wide layout and the cross-app `shared/` module, see the [root README](../../../../README.md) and [shared/README.md](../../shared/README.md).
+This is one backend stack; for the chooser and the alternative (TypeScript + NestJS), see the [api index](../README.md). For the (optional) cross-app contract and repository layout, see the [root README](../../../../README.md) and [shared/README.md](../../shared/README.md).
 
 The docs are split into two buckets:
 

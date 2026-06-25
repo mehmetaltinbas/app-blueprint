@@ -4,7 +4,7 @@ Conventions for the **web** frontend (`apps/web-ui`) — a **component-based UI*
 
 The mobile frontend has its own tailored set — see [mobile-ui](../mobile-ui/README.md). Same principles, native-mobile idioms.
 
-For the repository-wide layout and the cross-app `shared/` module, see the [root README](../../../README.md) and [shared/README.md](../shared/README.md).
+For the (optional) cross-app contract and repository layout, see the [root README](../../../README.md) and [shared/README.md](../shared/README.md).
 
 The docs are split into three buckets:
 

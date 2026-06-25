@@ -1,6 +1,13 @@
 # Shared module
 
-Cross-app code that more than one app under `apps/` depends on. The shared module is the **single source of truth** for anything that crosses an app boundary — above all, the **API contract**. The apps depend on `shared/`; `shared/` depends on no app.
+The **single source of truth** for anything that crosses an app boundary — above all, the **API contract** (the request/response shapes the backend serves and every client calls). Define it once; consume it everywhere; the apps can never drift.
+
+> **Topology is optional.** This concern matters whenever a contract is shared between a backend and one or more clients — it does **not** require a monorepo. Host the shared code however your setup suits:
+> - a **monorepo** package (`shared/`) every app imports — the simplest case, used in these examples;
+> - a **published package** (npm / Maven / Composer / …) per-repo if your apps live in separate repositories;
+> - **generated clients** from a single schema (OpenAPI / protobuf) when apps don't share a language.
+>
+> The folder layout below assumes a monorepo for concreteness; the *rule* — one definition of the contract, imported by all — is what's load-bearing, not the hosting choice. If you have a single combined app and no second consumer, you don't need this at all.
 
 ## Placeholders
 

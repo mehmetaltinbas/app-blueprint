@@ -50,4 +50,4 @@ The `Shared/` namespace holds only code used by **two or more features and owned
 
 ### Exceptions
 
-- **Two different shared scopes.** This in-app `App\Shared` (cross-cutting PHP) is distinct from the repository-level `shared/` module holding cross-**app** contracts (the API DTOs shared with the UI). See the [root README](../../../../../README.md) and [shared/README.md](../../../shared/README.md). For larger systems, promote features to packages with the same boundaries.
+- **Two different shared scopes.** This in-app `App\Shared` (cross-cutting PHP) is distinct from a shared contract package holding cross-**app** contracts (the API DTOs shared with the UI). See the [root README](../../../../../README.md) and [shared/README.md](../../../shared/README.md). For larger systems, promote features to packages with the same boundaries.

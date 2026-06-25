@@ -50,4 +50,4 @@ The `shared/` package holds only code used by **two or more features and owned b
 
 ### Exceptions
 
-- **Two different `shared/`s.** This in-app `shared/` package (cross-cutting Java code) is distinct from the repository-level `shared/` module holding cross-**app** contracts (the API DTOs shared with the UI). See the [root README](../../../../../README.md) and [shared/README.md](../../../shared/README.md). For larger systems, promote features to Gradle/Maven modules with the same boundaries.
+- **Two different `shared/`s.** This in-app `shared/` package (cross-cutting Java code) is distinct from a shared contract package holding cross-**app** contracts (the API DTOs shared with the UI). See the [root README](../../../../../README.md) and [shared/README.md](../../../shared/README.md). For larger systems, promote features to Gradle/Maven modules with the same boundaries.

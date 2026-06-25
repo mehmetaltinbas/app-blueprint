@@ -61,4 +61,4 @@ In a single-module app, `res/` is shared across features, so **name resources wi
 
 ### Exceptions
 
-- **Two different `shared/`s.** This in-app `shared/` (cross-feature Android code) is distinct from the repository-level `shared/` module holding cross-**app** contracts (the DTOs the app shares with the API). See the [root README](../../../../../README.md) and [shared/README.md](../../../shared/README.md).
+- **Two different `shared/`s.** This in-app `shared/` (cross-feature Android code) is distinct from a shared contract package holding cross-**app** contracts (the DTOs the app shares with the API). See the [root README](../../../../../README.md) and [shared/README.md](../../../shared/README.md).
