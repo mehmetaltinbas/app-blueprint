@@ -1,8 +1,12 @@
 <!--
   CLAUDE.template.md — copy this into your repo as `CLAUDE.md` (repo root, or per-app).
-  Claude Code reads CLAUDE.md automatically on every session, so these rules apply
-  to every prompt without you retyping them.
-  Replace the <slots> with your real paths, then delete this comment.
+  Claude Code reads CLAUDE.md automatically every session, so these rules apply to every
+  prompt without you retyping them.
+
+  Before using, replace these placeholders, then delete this comment:
+    <path/to/docs>   where you put the App Blueprint docs in your repo (e.g. `docs/`, `architecture/`)
+    <your-stack>     your chosen stack folder (e.g. `typescript-nestjs`, `php-laravel`, `kotlin-xml`)
+  Then delete any bullet under "Conventions to honor" that doesn't apply to your stack.
 -->
 
 # Project rules for Claude Code

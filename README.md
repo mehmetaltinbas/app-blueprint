@@ -30,7 +30,9 @@ shared/        cross-app code: the API contract (DTOs), enums, types, constants,
 ```
 
 - **`apps/*`** are independent deployables that never import each other; anything two apps both need moves into `shared/`.
-- **`shared/`** is the single source of truth for the **API contract** — define it once, consume it everywhere, so server and clients can't drift. Not using a monorepo? Host the contract as a published package or generated clients instead; the *one-definition* rule is what matters, not the folder layout (see [docs/shared](premium/docs/shared/README.md)).
+- **`shared/`** is the single source of truth for the **API contract** — define it once, consume it everywhere, so server and clients can't drift. Not using a monorepo? Host the contract as a published package or generated clients instead; the *one-definition* rule is what matters, not the folder layout.
+
+> **Choosing a topology:** [docs/shared/topology.md](premium/docs/shared/topology.md) lays out four options — monorepo, separate repos + published package, separate repos + codegen, or a single combined app — with a decision table. The rest of the blueprint is identical across all four.
 
 ## Single source of truth
 

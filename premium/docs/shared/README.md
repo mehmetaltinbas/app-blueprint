@@ -8,6 +8,8 @@ The **single source of truth** for anything that crosses an app boundary — abo
 > - **generated clients** from a single schema (OpenAPI / protobuf) when apps don't share a language.
 >
 > The folder layout below assumes a monorepo for concreteness; the *rule* — one definition of the contract, imported by all — is what's load-bearing, not the hosting choice. If you have a single combined app and no second consumer, you don't need this at all.
+>
+> **See [topology.md](topology.md)** for the four hosting options (monorepo, published package, codegen, single app) and a decision table for picking one.
 
 ## Placeholders
 
