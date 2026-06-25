@@ -13,9 +13,9 @@
 
 ## Source of truth
 
-The architecture & design conventions in `<path/to/docs>` are the source of truth for how this codebase is built. Before changing structure, read the relevant doc in that tree; match it instead of inventing a new pattern.
+The architecture & design conventions in `<path/to/docs>` are the source of truth for how this codebase is built. **The rules in this file are a condensed checklist — the full rationale, code examples, and exceptions live in those docs.** Before changing structure (or whenever a rule below is unclear), open the relevant doc and match it instead of inventing a new pattern.
 
-Key entry points:
+Key entry points — read these for the deeper "why" and "how to apply":
 - Backend conventions: `<path/to/docs>/api/<your-stack>/`
 - Frontend conventions: `<path/to/docs>/web-ui/` and/or `<path/to/docs>/mobile-ui/<your-stack>/`
 - The shared API contract / single sources of truth: `<path/to/docs>/shared/`
@@ -44,3 +44,5 @@ At the end of an implementation, give me a **short, high-level smoke-test checkl
 - **No hardcoded** currencies/locales/URLs/secrets — read from config.
 - Reuse the **shared module** instead of hand-rolling; if shared behavior is missing, extend the shared artifact.
 - The **API contract** has one home — never redefine a request/response shape in an app.
+
+> Each rule above is condensed. Open the matching doc under `<path/to/docs>` for its full why, examples, and exceptions before applying it.

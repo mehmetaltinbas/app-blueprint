@@ -2,6 +2,16 @@
 
 Integration tests drive the real Express app over HTTP against a real database. Only the boundaries the app can't control in tests — third-party modules (email, OAuth, AI, payments) — are replaced with stubs.
 
+## Test layers
+
+Coverage is **integration-first** (the "testing trophy", not a unit-heavy pyramid) — but integration isn't the only layer:
+
+- **Unit tests** — isolated, fast, no I/O — for *pure, branchy logic*: strategy implementations, calculators and money/date math, mappers/serializers, validators, non-trivial utilities. See [Unit tests](#unit-tests).
+- **Integration tests** (the bulk, below) — the real app + real DB over HTTP, for wiring, endpoints, middleware, queries, and anything touching the framework or database.
+- **Contract tests** (thin) — verify the app honors the shared API contract. See [Contract tests](#contract-tests).
+
+Rule of thumb: **pure and branchy → unit; wiring and I/O → integration.** Don't mock your way to a green integration test — if it needs a real collaborator, it's an integration test, not a mock-heavy hybrid.
+
 ## Integration-first, against a real database
 
 ### Rule
@@ -48,6 +58,41 @@ Build the app's test instance with **fake implementations of the third-party int
 ### Rule
 
 If a value lives in a source enum or constant, the test imports it rather than duplicating the literal (`PaymentStatus.SUCCEEDED`, not `'SUCCEEDED'`). Keep literals only where the literal is the test's subject: deliberately out-of-enum values in negative tests, external-SDK contract strings, HTTP status codes, and asserted user-facing copy.
+
+## Unit tests
+
+### Rule
+
+Unit-test the **pure, complex logic** in isolation — no app boot, no database, no network:
+
+- **Strategy implementations** — each `kind`'s methods, constructed directly.
+- **Mappers / serializers** — entity → DTO transforms (`to<Model>Dto`).
+- **Calculators & validators** — money, dates, scoring, formatting, schema refinements.
+- A **service's branching logic** — construct the service with **in-memory fake repositories/clients** (trivial, since dependencies are constructor-injected) and assert on the returned `ResponseBase`.
+
+Do **not** unit-test controllers, repositories, or framework wiring — those are integration's job; mocking them only tests your mocks.
+
+```
+test/<feature>/unit/<name>.spec.ts   # pure logic; fakes for collaborators
+```
+
+### Why
+
+- Pure logic has many branches; covering each through HTTP is slow and indirect. A direct unit test is fast and pinpoints the failure.
+- Constructor injection means a unit test passes in-memory fakes with no framework or DB — milliseconds, not seconds.
+
+## Contract tests
+
+### Rule
+
+Keep a thin layer that verifies the app honors the **shared API contract**. How much you need depends on your [repository topology](../../../shared/topology.md):
+
+- **Monorepo** — the shared types are imported directly, so the compiler already enforces the contract; an explicit contract test is largely redundant.
+- **Published package / codegen** — server and client can drift (an app pinned to an old version, a stale generated client). Add tests asserting each endpoint's response matches the contract schema, run in CI against the published/generated version.
+
+### Why
+
+- Across a repo boundary, a type checker can't catch drift between server and client; a contract test turns silent drift into a failing build.
 
 ## Conventions
 

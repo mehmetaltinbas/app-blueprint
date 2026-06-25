@@ -2,9 +2,19 @@
 
 End-to-end tests boot the real Nest application against a real database and drive it over HTTP. Only the boundaries the app cannot control in tests — third-party SDKs (email provider, OAuth provider, AI provider, payment provider) — are replaced with in-memory stubs.
 
+## Test layers
+
+Coverage is **end-to-end-first** (the "testing trophy", not a unit-heavy pyramid) — most coverage comes from the e2e specs below. But e2e isn't the only layer:
+
+- **Unit tests** — isolated, fast, no app boot — for *pure, branchy logic*: strategy implementations, mappers, calculators and money/date math, validators, non-trivial utilities. See [Unit tests](#unit-tests).
+- **End-to-end tests** (the bulk, below) — the real `AppModule` + real DB over HTTP, for wiring, guards/pipes/filters, queries, and full request flows.
+- **Contract tests** (thin) — verify the app honors the shared API contract. See [Contract tests](#contract-tests).
+
+Rule of thumb: **pure and branchy → unit; wiring and I/O → e2e.** The two are complementary — a strategy with eight branches gets a fast unit test for the branches *and* is covered end-to-end through the endpoint that uses it.
+
 ## All tests live under `test/` — never under `src/`
 
-Every test file lives in the `test/` tree. **Do not place any test (`*.spec.ts`, `*.e2e-spec.ts`, or otherwise) under `src/`.** `src/` holds only production code; mixing specs in pollutes the module tree and the production build surface. If a pure function or service warrants direct coverage, exercise it through the endpoint that uses it (the e2e layer already runs that exact code path), or add its spec under the owning feature's `test/<feature>/specs/`. This rule overrides any older note suggesting unit specs may sit next to the source.
+Every test file lives in the `test/` tree. **Do not place any test (`*.spec.ts`, `*.e2e-spec.ts`, or otherwise) under `src/`.** `src/` holds only production code; mixing specs in pollutes the module tree and the production build surface. If a pure function, strategy, or service warrants direct coverage, add a **unit spec** under the owning feature's `test/<feature>/unit/` (see [Unit tests](#unit-tests)) — still inside `test/`, never beside the source. This rule overrides any older note suggesting unit specs may sit next to the source.
 
 ## Goals
 
@@ -166,9 +176,43 @@ When writing or reviewing a test, for each string or numeric literal ask: *is th
 
 This keeps the skip list short, intentional, and actionable: each entry is a TODO pointing at production code.
 
+## Unit tests
+
+### Rule
+
+Unit-test the **pure, complex logic** in isolation — no `AppModule`, no database, no HTTP. They still live under `test/` (never beside the source), in `test/<feature>/unit/`:
+
+- **Strategy implementations** — each `kind`'s methods, constructed directly with `new`.
+- **Mappers / serializers** — entity → DTO transforms.
+- **Calculators & validators** — money, dates, scoring, formatting.
+- A **service's branching logic** — construct the service directly, passing the same in-memory **stubs** the e2e layer uses for its collaborators, and assert on the returned `ResponseBase`.
+
+```
+test/<feature>/unit/<name>.spec.ts
+```
+
+Do **not** unit-test controllers, guards, or the DB layer — those run in the e2e specs; a `TestingModule` that mocks them only tests the mocks. Pure logic needs no stubs at all; a service unit test reuses the feature's existing stubs (still stubs, not mocks — see [Mocks (deliberately not present)](#mocks-deliberately-not-present)).
+
+### Why
+
+- A strategy with many branches is slow and indirect to cover through HTTP; a direct `new Strategy().method(...)` test runs in milliseconds and pinpoints the failing branch.
+
+## Contract tests
+
+### Rule
+
+Keep a thin layer that verifies the app honors the **shared API contract**. How much you need depends on your [repository topology](../../../shared/topology.md):
+
+- **Monorepo** — clients import the shared DTOs directly, so the type checker already enforces the contract; an explicit contract test is largely redundant.
+- **Published package / codegen** — server and client can drift (an app pinned to an old contract version, a stale generated client). Add specs asserting each endpoint's response matches the contract schema, run in CI against the published/generated version.
+
+### Why
+
+- Across a repo boundary, the type checker can't catch drift; a contract test turns silent drift into a failing build.
+
 ## What tests do _not_ cover
 
-- Performance, load, and contract tests are out of scope for this layer.
+- Performance and load tests are out of scope for this layer.
 
 ## Conventions
 

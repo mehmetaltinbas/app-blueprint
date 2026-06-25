@@ -2,6 +2,16 @@
 
 Feature tests boot the real Laravel application against a real database and drive it over HTTP. Only the boundaries the app can't control in tests — third-party services (email, OAuth, AI, payments) — are faked.
 
+## Test layers
+
+Coverage is **feature-test-first** (the "testing trophy", not a unit-heavy pyramid) — but feature tests aren't the only layer:
+
+- **Unit tests** — `tests/Unit`, no app boot, no DB — for *pure, branchy logic*: strategy classes, mappers/transformers, calculators and money/date math, value objects, validators. See [Unit tests](#unit-tests).
+- **Feature tests** (the bulk, below) — the real app + a real DB over HTTP, for wiring, middleware, Form Request validation, queries, and full flows.
+- **Contract tests** (thin) — verify the app honors the shared API contract. See [Contract tests](#contract-tests).
+
+Rule of thumb: **pure and branchy → unit; wiring and I/O → feature.** A "unit" test that hits the database is a feature test — keep `tests/Unit` free of the framework and DB.
+
 ## Feature-test-first, against a real database
 
 ### Rule
@@ -44,6 +54,39 @@ Anything that reaches the network is faked with Laravel's test fakes — `Http::
 ### Rule
 
 If a value lives in a source enum or constant, the test imports it rather than duplicating the literal (`PaymentStatus::Succeeded`, not `'succeeded'`). Keep literals only where the literal is the test's subject: deliberately out-of-enum values in negative tests, external-SDK contract strings, HTTP status codes, and asserted user-facing copy.
+
+## Unit tests
+
+### Rule
+
+Unit-test the **pure, complex logic** in `tests/Unit` — no `RefreshDatabase`, no HTTP, no container boot. Construct the class directly and pass fakes for its dependencies:
+
+- **Strategy classes** — each implementation's methods, `new`-ed directly.
+- **Mappers / API-resource transforms**, **calculators & validators**, **value objects**.
+- A **service's branching logic** — `new <Feature>Service($fakeRepository, ...)` and assert on the returned `ResponseBase`.
+
+```
+tests/Unit/<Feature>/<Name>Test.php   # pure logic; fakes for collaborators
+```
+
+Do **not** unit-test controllers or Eloquent against a fake — those run in feature tests against a real DB; faking them tests the fakes.
+
+### Why
+
+- A branchy calculator covered through HTTP + DB is slow; a plain `new` test runs in milliseconds and pinpoints the branch.
+
+## Contract tests
+
+### Rule
+
+Keep a thin layer that verifies the app honors the **shared API contract**. How much you need depends on your [repository topology](../../../shared/topology.md):
+
+- **Monorepo / shared package** — clients build against the same contract types, so drift is caught at build time; an explicit contract test is largely redundant.
+- **Published package / codegen** — server and client can drift. Assert each endpoint's response matches the contract schema, run in CI against the published/generated version.
+
+### Why
+
+- Across a repo boundary, nothing catches drift automatically; a contract test turns silent drift into a failing build.
 
 ## Conventions
 

@@ -2,6 +2,16 @@
 
 Integration tests boot the real Spring context against a real database and drive the app over HTTP. Only the boundaries the app can't control in tests — third-party clients (email, OAuth, AI, payments) — are replaced with stubs.
 
+## Test layers
+
+Coverage is **integration-first** (the "testing trophy", not a unit-heavy pyramid) — but integration isn't the only layer:
+
+- **Unit tests** — plain JUnit, no Spring context — for *pure, branchy logic*: strategy beans, mappers, calculators and money/date math, validators. See [Unit tests](#unit-tests).
+- **Integration tests** (the bulk, below) — `@SpringBootTest` + a real DB, for wiring, security filters, queries, and full request flows.
+- **Contract tests** (thin) — verify the app honors the shared API contract. See [Contract tests](#contract-tests).
+
+Rule of thumb: **pure and branchy → unit; wiring and I/O → integration.** A "unit" test that boots Spring isn't one — keep those plain JUnit.
+
 ## Integration-first, against a real database
 
 ### Rule
@@ -48,6 +58,40 @@ Anything that would reach the network is replaced with a stub registered as a **
 ### Rule
 
 If a value lives in a source enum or constant, the test imports it rather than duplicating the literal (`PaymentStatus.SUCCEEDED`, not `"SUCCEEDED"`). Keep literals only where the literal is the test's subject: deliberately out-of-enum values in negative tests, external-SDK contract strings, HTTP status codes, and asserted user-facing copy.
+
+## Unit tests
+
+### Rule
+
+Unit-test the **pure, complex logic** as plain **JUnit** — **no `@SpringBootTest`**, no database. Construct the class under test directly and pass test doubles (a hand-written fake, or Mockito) for its collaborators:
+
+- **Strategy beans** — each implementation's methods, `new`-ed directly.
+- **Mappers** — entity ⇄ DTO.
+- **Calculators & validators** — money, dates, scoring, formatting.
+- A **service's branching logic** — `new <Feature>Service(fakeRepository, ...)` and assert on the returned `ResponseBase`.
+
+```
+src/test/java/com/<app>/<feature>/<Name>Test.java   # unit; no Spring context
+```
+
+Do **not** unit-test controllers or repositories with mocks — those run under `@SpringBootTest` against a real DB; mocking them tests the mocks.
+
+### Why
+
+- Booting Spring for a branchy calculator costs seconds per test; a plain `new` test runs in milliseconds and pinpoints the branch.
+
+## Contract tests
+
+### Rule
+
+Keep a thin layer that verifies the app honors the **shared API contract**. How much you need depends on your [repository topology](../../../shared/topology.md):
+
+- **Monorepo / shared module** — clients build against the same contract types, so the compiler enforces it; an explicit contract test is largely redundant.
+- **Published package / codegen** (e.g. an OpenAPI spec shared with a TypeScript client) — server and client can drift. Assert each endpoint's response matches the contract schema (or use a consumer-driven contract tool), run in CI against the published/generated version.
+
+### Why
+
+- Across a repo or language boundary, no compiler catches drift; a contract test turns silent drift into a failing build.
 
 ## Conventions
 
