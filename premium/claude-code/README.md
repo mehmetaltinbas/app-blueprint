@@ -7,8 +7,7 @@ The single most important idea: **the docs in this repo are the source of truth,
 ## Contents
 
 - [prompting.md](prompting.md) — how to write prompts: one bullet per intent, the plan-mode review loop, the "interview me" move, plus two guardrails — never let the agent decide alone, and end with a smoke-test checklist.
-- [skills.md](skills.md) — usage examples for **skills** (reusable, named capabilities the agent can invoke).
-- [commands.md](commands.md) — usage examples for **slash commands** (custom and built-in shortcuts), including `/smoke` and the standing decision guardrail.
+- [skills.md](skills.md) — usage examples for **skills** (reusable, named capabilities the agent invokes or auto-triggers), including the `align`, `interview`, and `smoke` skills that package the habits above.
 - [CLAUDE.template.md](CLAUDE.template.md) — a **ready-to-copy `CLAUDE.md`** for your repo that encodes all of the above (point the agent at the docs, plan-then-align, never decide alone, end with a smoke test). Rename to `CLAUDE.md`, fill in your paths.
 
 ## Using the CLAUDE.md template

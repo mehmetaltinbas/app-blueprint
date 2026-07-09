@@ -109,7 +109,7 @@ After an implementation lands, have the agent produce a **short, high-level smok
 
 ### How to apply
 
-- Ask at the end: *"give me a short smoke-test checklist for what you just built — high level, not detailed."* Or run [`/smoke`](commands.md#a-command-for-the-smoke-test-checklist).
+- Ask at the end: *"give me a short smoke-test checklist for what you just built — high level, not detailed."* Or use the [`smoke` skill](skills.md#the-smoke-skill).
 - To make it automatic, add the same instruction to `CLAUDE.md` so every implementation ends with the checklist.
 
 ## Quick reference
@@ -120,6 +120,6 @@ After an implementation lands, have the agent produce a **short, high-level smok
 | Any non-trivial change | Plan mode → "align with documented architecture" → accept |
 | Goal not fully decided | "make me a detailed interview about this…" first |
 | A consequential decision appears | Stop and interview — never let the agent decide alone |
-| Just finished an implementation | Ask for a short smoke-test checklist (`/smoke`) |
+| Just finished an implementation | Ask for a short smoke-test checklist (the `smoke` skill) |
 | Accepting a prior suggestion | Quote it verbatim with `onto: "…"` |
 | Reporting a bug | Give the symptom + a real id/file/sample |

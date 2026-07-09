@@ -10,7 +10,7 @@ Architecture and design docs for AI-assisted code generation — a stack-tailore
 - [docs/web-ui](premium/docs/web-ui/README.md) — web frontend conventions (`apps/web-ui`): principles, component/file conventions, the design system, responsiveness.
 - [docs/mobile-ui](premium/docs/mobile-ui/README.md) — mobile frontend conventions (`apps/mobile-ui`) for five stacks (React Native, Kotlin/XML, Kotlin/Compose, Swift/SwiftUI, Flutter): the same principles in native-mobile idioms.
 - [docs/shared](premium/docs/shared/README.md) — the shared module: the API-contract single source and other cross-app artifacts.
-- [claude-code](premium/claude-code/README.md) — driving the agent: prompting habits, skills, and slash commands.
+- [claude-code](premium/claude-code/README.md) — driving the agent: prompting habits, skills, and a copy-paste `CLAUDE.md`.
 
 ### Free edition — [`freemium/`](freemium/)
 

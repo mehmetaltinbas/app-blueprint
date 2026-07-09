@@ -12,7 +12,7 @@ docs/
   web-ui/      web frontend (component-based + Tailwind)
   mobile-ui/   mobile frontend — react-native · kotlin-xml · kotlin-compose · swift-swiftui · dart-flutter
   shared/      the API-contract single source + repository-topology guide
-claude-code/   how to drive the agent: prompting, skills, slash commands, a CLAUDE.md template
+claude-code/   how to drive the agent: prompting, skills, and a CLAUDE.md template
 ```
 
 ## How to use it (5 minutes)

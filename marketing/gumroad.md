@@ -110,7 +110,7 @@ Make your AI coding agent build your way.
 
 App Blueprint is a complete architecture & design system — stack-tailored conventions that make Claude Code (or a new teammate) produce consistent, idiomatic code, plus the workflow for driving the agent against them.
 
-13 stacks. One consistent Rule → Why → How → Exceptions format. Slot-based placeholders you fill with your own names. Topology-agnostic (monorepo, multi-repo, codegen, or single app). Includes the Claude Code prompting playbook, skills, slash commands, and a copy-paste CLAUDE.md.
+13 stacks. One consistent Rule → Why → How → Exceptions format. Slot-based placeholders you fill with your own names. Topology-agnostic (monorepo, multi-repo, codegen, or single app). Includes the Claude Code prompting playbook, skills, and a copy-paste CLAUDE.md.
 
 Pick the layer you build in — or get the lot. Ignore the stacks you don't use. Free lifetime updates.
 ```
